@@ -1,0 +1,60 @@
+name: Aurora Pages
+on:
+  push:
+    branches: [source]
+    paths:
+      - 'source/_posts/**'
+permissions:
+  contents: read
+concurrency:
+  group: aurora-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Hexo
+        run: |
+          sed -i 's#https://registry.npmmirror.com/#https://registry.npmjs.org/#g' package-lock.json
+          npm ci --no-audit --no-fund
+      - name: Generate and verify site
+        run: |
+          test "$(cat source/CNAME)" = aurora.love
+          sed -i 's|^url: .*|url: https://aurora.love|' _config.yml
+          npm run build
+          test -s public/index.html
+          test "$(cat public/CNAME)" = aurora.love
+          node <<'JS'
+          const fs = require('node:fs')
+          const yaml = require('js-yaml')
+          for (const file of fs.readdirSync('source/_posts').filter(f => f.endsWith('.md'))) {
+            const text = fs.readFileSync('source/_posts/'+file,'utf8')
+            const header = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+            if (!header) continue
+            const meta = yaml.load(header[1], {schema:yaml.JSON_SCHEMA})
+            if (meta.published !== false && meta.abbrlink && !fs.existsSync('public/post/'+meta.abbrlink+'.html'))
+              throw Error('Missing page: '+file)
+          }
+          JS
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
