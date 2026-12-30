@@ -7,6 +7,10 @@
   home_essay: false
   limit: 30
   essay_list:
+    - content: "aurora studio 测试"
+      date: "2026-12-31T01:34:39+08:00"
+      image:
+        - "https://raw.githubusercontent.com/misaka-10201/img/main/32A11457-0B4F-4312-B48C-5FC7E9199122_4_5005_c.jpeg"
     # 新记录放在最上面。复制下面的格式，按需添加图片或链接。
     # - content: "随手记"
     #   date: "2026-12-30T15:00:00+08:00"
