@@ -1606,7 +1606,7 @@ document.addEventListener("DOMContentLoaded", function () {
               anzhiyu.switchConsole();
               break;
             case 77:
-              anzhiyu.musicToggle();
+              if (GLOBAL_CONFIG.navMusic) anzhiyu.musicToggle();
               break;
             case 75:
               anzhiyu.keyboardToggle();

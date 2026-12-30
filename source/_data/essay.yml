@@ -1,0 +1,17 @@
+- title: 日常随笔
+  subTitle: 闲言碎语
+  tips: 一句话，一张照片，随手记下当时的心情。
+  top_background: https://raw.githubusercontent.com/misaka-10201/img/main/IMG_1354.jpeg
+  buttonText: 翻翻相册
+  buttonLink: /album/
+  home_essay: false
+  limit: 30
+  essay_list:
+    # 新记录放在最上面。复制下面的格式，按需添加图片或链接。
+    # - content: "随手记"
+    #   date: "2026-12-30T15:00:00+08:00"
+    #   image:
+    #     - "https://example.com/photo.jpg"
+    #   link: "https://example.com/"
+    - content: "以后，凑不成一篇文章的小事，就随手记在这里。"
+      date: "2026-12-30T14:03:00+08:00"

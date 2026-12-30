@@ -14,7 +14,7 @@ email: shawnjr@aurora.love
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://example.com
+url: https://aurora.love
 permalink: post/:abbrlink.html
 permalink_defaults:
 pretty_urls:
